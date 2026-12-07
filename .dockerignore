@@ -1,7 +1,6 @@
-.dockerignore
-.git
-.gitmodules
-dist
-Dockerfile
-mister
-rk3566
+# Ignore everything
+*
+
+# ... except lithogen and turfmastrand
+!lithogen/
+!turfmastrand/

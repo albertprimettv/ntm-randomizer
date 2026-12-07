@@ -33,6 +33,8 @@ jobs:
           file: ./Dockerfile
           target: ${{ env.BUILD_TARGET }}
           outputs: type=local,dest=./docker-output
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
       - name: Copy files into build output
         run: |
@@ -48,6 +50,13 @@ jobs:
           # binaries
           mkdir -p ./build-output/ntm-randomizer
           cp ./docker-output/lithogen ./docker-output/turfmastrand ./build-output/ntm-randomizer/
+
+          # patch python files to add 'byteorder=big' because MiSTer only supports 3.9
+          sed -E 's/\.(from_bytes|to_bytes)\(([^,()]*)\)/.\1(\2, byteorder="big")/g' ./ips-patcher/ips.py > ./build-output/ntm-randomizer/ips.py
+
+          # copy ntm-name-patcher resources
+          cp ntm-name-patcher/ntm-name-patcher.py ./build-output/ntm-randomizer/
+          cp ntm-name-patcher/example.json ./build-output/ntm-randomizer/ntm-name-patcher.json.template
 
       - name: Push exported files to target branch (single commit history)
         run: |

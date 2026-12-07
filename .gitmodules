@@ -4,3 +4,9 @@
 [submodule "turfmastrand"]
 	path = turfmastrand
 	url = https://github.com/StiNKzz/turfmastrand/
+[submodule "ntm-name-patcher"]
+	path = ntm-name-patcher
+	url = https://github.com/albertprimettv/ntm-name-patcher
+[submodule "ips-patcher"]
+	path = ips-patcher
+	url = https://github.com/ravener/ips-patcher
