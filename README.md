@@ -1,5 +1,5 @@
 # ntm-randomizer
-This repo is designed to be an all-in-one solution for the MiSTer for randomizing Neo Turf Masters hole order and pin locations.
+This repo is designed to be an all-in-one solution for the MiSTer for randomizing Neo Turf Masters hole order and pin locations, and optionally patching player and CPU leaderboard names.
 
 > [!NOTE]
 > All credit goes to [StiNKzz for turfmastrand](https://github.com/StiNKzz/turfmastrand) and [carmiker for lithogen](https://github.com/carmiker/lithogen).  This repo only serves to compile and distribute platform compatible binaries and related scripts to call them.
@@ -33,14 +33,18 @@ Requirements
 
     ```DOCKER_BUILDKIT=1 docker build --target mister-export --output type=local,dest=./ntm-randomizer .```
 
-1. Copy the created `ntm-randomizer` directory, and contents of the `Scripts` directory to the root of your SD card (i.e., `/media/fat/`).  It should resemble something like below:
+1. Copy `ips-patcher/ips-patcher.py` and `ntm-name-patcher/ntm-name-patcher.py` into the created `ntm-randomizer` directory.
+
+1. Copy `ntm-randomizer` and contents of the `Scripts` directory to the root of your SD card (i.e., `/media/fat/`).  It should resemble something like below:
 
     ```text
     /media/fat
     |
     ...
     ├── ntm-randomizer/
+    │   ├── ips-patcher.py
     │   ├── lithogen
+    │   ├── ntm-name-patcher.py
     │   └── turfmastrand
     ...
     ├── Scripts/
@@ -54,12 +58,16 @@ Requirements
 Upon running [ntm-randomizer.sh](Scripts/ntm-randomizer.sh):
 1. [turfmastrand](https://github.com/StiNKzz/turfmastrand) is called to randomize hole order (and optionally pin locations).
 1. The unmodified `turfmast.zip` is copied to `/tmp/turfmast.zip` with the updated `200-p1.p1` containing randomizations.
+1. Optionally patch names via [ntm-name-patcher](https://github.com/albertprimettv/ntm-name-patcher) and [ips-patcher](https://github.com/ravener/ips-patcher).
 1. [lithogen](https://github.com/carmiker/lithogen) repacks `/tmp/turfmast.zip` into `/tmp/turfmastrand.neo`.
 1. An `/tmp/ntm-randomizer.mgl` is created in pointing to `/tmp/turfmastrand.neo` and launched.
 
 The default behavior is to only write data to `/tmp` to minimize SD card write cycles.  Saving generated `.neo` files is disabled by default and must be manually enabled via `SAVE_NEO=1` in the .ini file.
 
-## Customizing via the .ini file
+### Optional name patching
+Names can be optionally patched via [ntm-name-patcher](https://github.com/albertprimettv/ntm-name-patcher) by creating [`/media/fat/ntm-randomizer/ntm-name-patcher.json` from the template](https://github.com/albertprimettv/ntm-mister-aio/blob/release/ntm-randomizer/ntm-name-patcher.json.template).  See the [JSON format](https://github.com/albertprimettv/ntm-name-patcher/blob/main/example.json) for more information.  Note that the Title string will always be `TurfMastRand` with the seed value.
+
+### Customizing via the .ini file
 A `Scripts/ntm-randomizer.ini` can be created using the installed [`Scripts/ntm-randomizer.ini.template`]([ntm-randomizer.ini.template]) to override various settings.  Default values are used if `Scripts/ntm-randomizer.ini` does not exist.
 
 ```ini
@@ -126,6 +134,9 @@ Place a merged copy of the MAME `turfmast.zip` ROM in `/media/fat/ntm-randomizer
 The [turfmastrand](https://github.com/StiNKzz/turfmastrand) tool requires an unmodified `200-p1.p1` ROM.  Verify your `turfmast.zip` is from an unmodified merged MAME ROM set.
 
 ## Version History
+### 2026-12-06
+- Add support for `ntm-name-patcher.py` if `ntm-randomizer/ntm-name-patcher.json` exists
+
 ### 2026-11-15
 - Move default `turfmast.zip` location to `ntm-randomizer`
 
@@ -136,3 +147,4 @@ The [turfmastrand](https://github.com/StiNKzz/turfmastrand) tool requires an unm
 * [turfmastrand](https://github.com/StiNKzz/turfmastrand): StiNKzz on Neo Turf Masters NTM Tour discord.
 * [lithogen](https://github.com/carmiker/lithogen): carmiker
 * [DB-Template_MiSTer](https://github.com/theypsilon/DB-Template_MiSTer): theypsilon
+* [ips-patcher](https://github.com/ravener/ips-patcher): ravener

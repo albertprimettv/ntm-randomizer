@@ -2,6 +2,9 @@
 
 # Version History
 # ===============
+# 2026-12-06
+# - Add support for `ntm-name-patcher.py` if `ntm-randomizer/ntm-name-patcher.json` exists
+#
 # 2026-11-15
 # - Move default `turfmast.zip` location to `/media/fat/ntm-randomizer`
 #
@@ -85,6 +88,36 @@ fi
 OUTPUT=$("${TOOLS_DIR}/turfmastrand" ${RAND_ARGS} --p1 ${TMP}/200-p1.p1 --out ${TMP}/200-p1.p1)
 echo ${OUTPUT}
 
+PATCH_NAMES=0
+echo
+echo "Looking for name patching tools and .json"
+if [[ -f "${TOOLS_DIR}/ntm-name-patcher.json" ]]; then
+    PATCH_NAMES=1
+    echo "[ntm-name-patcher.json] found"
+    echo "Looking for patch tools"
+
+    patch_tools=("ntm-name-patcher.py" "ips.py")
+    for tool in "${patch_tools[@]}"; do
+        if [[ -f "${TOOLS_DIR}/${tool}" ]]; then
+            echo "[${tool}] found"
+        else
+            echo "[${tool}] not found"
+            PATCH_NAMES=0
+        fi
+    done
+else
+    echo "[ntm-name-patcher.json] not found"
+    echo "Skipping name patch"
+    PATCH_NAMES=0
+fi
+
+if [ "${PATCH_NAMES:-0}" -eq 1 ]; then
+    echo
+    echo "Patching names..."
+    python -B "${TOOLS_DIR}/ntm-name-patcher.py" "${TOOLS_DIR}/ntm-name-patcher.json" --out ${TMP}/200-p1.p1.ips
+    python -B "${TOOLS_DIR}/ips.py" ${TMP}/200-p1.p1 ${TMP}/200-p1.p1.ips ${TMP}/200-p1.p1
+fi
+
 echo
 echo "Updating with randomized 200-p1.p1..."
 zip -v -j ${TMP_ZIP} ${TMP}/200-p1.p1
@@ -132,7 +165,7 @@ cat << EOF > "${MGL_OUT}"
 EOF
 
 # cleanup
-rm ${TMP}/200-p1.p1 ${TMP_ZIP}
+rm ${TMP}/200-p1.p1 ${TMP}/200-p1.p1.ips ${TMP_ZIP}
 
 if [ "${AUTOLAUNCH:-1}" -eq 1 ]; then
     echo "load_core ${MGL_OUT}" > /dev/MiSTer_cmd
