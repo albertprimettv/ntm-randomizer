@@ -2,6 +2,9 @@
 
 # Version History
 # ===============
+# 2026-12-24
+# - Use turfmastrand.py (https://github.com/albertprimettv/turfmastrandpy) instead of the turfmastrand binary
+#
 # 2026-12-06
 # - Add support for `ntm-name-patcher.py` if `ntm-randomizer/ntm-name-patcher.json` exists
 #
@@ -43,7 +46,7 @@ fi
 echo
 echo "Checking for required tools and turfmast.zip"
 
-required_tools=("turfmastrand" "lithogen")
+required_tools=("turfmastrand.py" "lithogen")
 for tool in "${required_tools[@]}"; do
     if [[ -f "${TOOLS_DIR}/${tool}" ]]; then
         echo "[${tool}] found"
@@ -85,7 +88,7 @@ RAND_ARGS="--holes"
 if [ "${RAND_PINS:-0}" -eq 1 ]; then
     RAND_ARGS="--holes --pins"
 fi
-OUTPUT=$("${TOOLS_DIR}/turfmastrand" ${RAND_ARGS} --p1 ${TMP}/200-p1.p1 --out ${TMP}/200-p1.p1)
+OUTPUT=$(python -B "${TOOLS_DIR}/turfmastrand.py" ${RAND_ARGS} --p1 ${TMP}/200-p1.p1 --out ${TMP}/200-p1.p1)
 echo ${OUTPUT}
 
 PATCH_NAMES=0

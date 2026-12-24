@@ -1,7 +1,7 @@
 # ntm-randomizer.ini
 
 # REQUIRED
-# Full path to lithogen, turfmastrand
+# Full path to lithogen, turfmastrand.py
 # Default: TOOLS_DIR="/media/fat/ntm-randomizer"
 TOOLS_DIR="/media/fat/ntm-randomizer"
 

@@ -2,7 +2,7 @@
 This repo is designed to be an all-in-one solution for the MiSTer for randomizing Neo Turf Masters hole order and pin locations, and optionally patching player and CPU leaderboard names.
 
 > [!NOTE]
-> All credit goes to [StiNKzz for turfmastrand](https://github.com/StiNKzz/turfmastrand) and [carmiker for lithogen](https://github.com/carmiker/lithogen).  This repo only serves to compile and distribute platform compatible binaries and related scripts to call them.
+> All credit goes to [StiNKzz for turfmastrand](https://github.com/StiNKzz/turfmastrand) and [carmiker for lithogen](https://github.com/carmiker/lithogen).  This repo only serves to compile and distribute platform compatible binaries and related scripts to call them.  [turfmastrand.py](https://github.com/albertprimettv/turfmastrandpy) is a Python port of the original code by StiNKzz with the scorecard fix.
 
 ## Installation
 > [!IMPORTANT]
@@ -29,11 +29,11 @@ Requirements
    
     ```git clone --recurse-submodules https://github.com/albertprimettv/ntm-randomizer.git```
    
-1. Build the binaries via docker.  This will create a new `ntm-randomizer` directory containing the compiled `lithogen` and `turfmastrand` binaries.
+1. Build the `lithogen` binary via docker.  This will create a new `ntm-randomizer` directory containing the compiled `lithogen` binary.  `turfmastrand` is a Python script and is not compiled.
 
     ```DOCKER_BUILDKIT=1 docker build --target mister-export --output type=local,dest=./ntm-randomizer .```
 
-1. Copy `ips-patcher/ips-patcher.py` and `ntm-name-patcher/ntm-name-patcher.py` into the created `ntm-randomizer` directory.
+1. Copy `turfmastrandpy/turfmastrand.py`, `ips-patcher/ips-patcher.py` and `ntm-name-patcher/ntm-name-patcher.py` into the created `ntm-randomizer` directory.
 
 1. Copy `ntm-randomizer` and contents of the `Scripts` directory to the root of your SD card (i.e., `/media/fat/`).  It should resemble something like below:
 
@@ -45,7 +45,7 @@ Requirements
     │   ├── ips-patcher.py
     │   ├── lithogen
     │   ├── ntm-name-patcher.py
-    │   └── turfmastrand
+    │   └── turfmastrand.py
     ...
     ├── Scripts/
     |   ...
@@ -56,7 +56,7 @@ Requirements
 
 ## How it works
 Upon running [ntm-randomizer.sh](Scripts/ntm-randomizer.sh):
-1. [turfmastrand](https://github.com/StiNKzz/turfmastrand) is called to randomize hole order (and optionally pin locations).
+1. [turfmastrand.py](https://github.com/albertprimettv/turfmastrandpy) (a Python port of [turfmastrand](https://github.com/StiNKzz/turfmastrand)) is called to randomize hole order (and optionally pin locations).
 1. The unmodified `turfmast.zip` is copied to `/tmp/turfmast.zip` with the updated `200-p1.p1` containing randomizations.
 1. Optionally patch names via [ntm-name-patcher](https://github.com/albertprimettv/ntm-name-patcher) and [ips-patcher](https://github.com/ravener/ips-patcher).
 1. [lithogen](https://github.com/carmiker/lithogen) repacks `/tmp/turfmast.zip` into `/tmp/turfmastrand.neo`.
@@ -74,7 +74,7 @@ A `Scripts/ntm-randomizer.ini` can be created using the installed [`Scripts/ntm-
 # ntm-randomizer.ini
 
 # REQUIRED
-# Full path to lithogen, turfmastrand
+# Full path to lithogen, turfmastrand.py
 # Default: TOOLS_DIR="/media/fat/ntm-randomizer"
 TOOLS_DIR="/media/fat/ntm-randomizer"
 
@@ -124,16 +124,19 @@ RAND_PINS=0
 ### [/media/fat/ntm-randomizer] does not exist
 Run `update_all.sh` to reinstall the required files onto your SD card.
 
-### [lithogen/turfmastrand] does not exist
+### [lithogen/turfmastrand.py] does not exist
 Run `update_all.sh` to reinstall the required files onto your SD card.
 
 ### [turfmast.zip] not found
 Place a merged copy of the MAME `turfmast.zip` ROM in `/media/fat/ntm-randomizer`.
 
 ### Modified [turfmast.zip] found
-The [turfmastrand](https://github.com/StiNKzz/turfmastrand) tool requires an unmodified `200-p1.p1` ROM.  Verify your `turfmast.zip` is from an unmodified merged MAME ROM set.
+The [turfmastrand.py](https://github.com/albertprimettv/turfmastrandpy) tool requires an unmodified `200-p1.p1` ROM.  Verify your `turfmast.zip` is from an unmodified merged MAME ROM set.
 
 ## Version History
+### 2026-12-24
+- Replace the `turfmastrand` C binary with `turfmastrand.py` from [turfmastrandpy](https://github.com/albertprimettv/turfmastrandpy)
+
 ### 2026-12-06
 - Add support for `ntm-name-patcher.py` if `ntm-randomizer/ntm-name-patcher.json` exists
 
@@ -145,6 +148,7 @@ The [turfmastrand](https://github.com/StiNKzz/turfmastrand) tool requires an unm
 
 ## Acknowledgments
 * [turfmastrand](https://github.com/StiNKzz/turfmastrand): StiNKzz on Neo Turf Masters NTM Tour discord.
+* [turfmastrandpy](https://github.com/albertprimettv/turfmastrandpy): Python port of turfmastrand.
 * [lithogen](https://github.com/carmiker/lithogen): carmiker
 * [DB-Template_MiSTer](https://github.com/theypsilon/DB-Template_MiSTer): theypsilon
 * [ips-patcher](https://github.com/ravener/ips-patcher): ravener

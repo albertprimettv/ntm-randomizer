@@ -49,7 +49,10 @@ jobs:
 
           # binaries
           mkdir -p ./build-output/ntm-randomizer
-          cp ./docker-output/lithogen ./docker-output/turfmastrand ./build-output/ntm-randomizer/
+          cp ./docker-output/lithogen ./build-output/ntm-randomizer/
+
+          # turfmastrand is a single-file Python 3.9 script (no compilation)
+          cp turfmastrandpy/turfmastrand.py ./build-output/ntm-randomizer/
 
           # patch python files to add 'byteorder=big' because MiSTer only supports 3.9
           sed -E 's/\.(from_bytes|to_bytes)\(([^,()]*)\)/.\1(\2, byteorder="big")/g' ./ips-patcher/ips.py > ./build-output/ntm-randomizer/ips.py
