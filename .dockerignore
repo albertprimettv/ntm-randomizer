@@ -1,6 +1,5 @@
 # Ignore everything
 *
 
-# ... except lithogen and turfmastrand
+# ... except lithogen
 !lithogen/
-!turfmastrand/
