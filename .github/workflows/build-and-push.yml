@@ -1,4 +1,4 @@
-name: Build artifacts and push to release
+name: Build artifacts, push to release, and build custom database
 
 on:
   push:
@@ -84,3 +84,19 @@ jobs:
           git add -A
           git commit -m "Update build output and source files from ${{ github.sha }}"
           git push --force origin clean-export:$TARGET_BRANCH
+
+  build_db:
+    # Runs only if build-and-export succeeded
+    needs: build-and-export
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout release branch
+        uses: actions/checkout@v4
+        with:
+          ref: release
+
+      - name: Build Custom Database for MiSTer Downloader
+        run: set -o pipefail && curl --fail --location https://raw.githubusercontent.com/theypsilon/Downloader_DB-Template_MiSTer/main/.github/build_db.py | python3 -
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
